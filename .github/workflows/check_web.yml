@@ -11,6 +11,9 @@ on:
       - web_studio/**
       - tools/tailwind/**
 
+permissions:
+  contents: read
+
 jobs:
   tailwind-and-csp:
     runs-on: ubuntu-latest
