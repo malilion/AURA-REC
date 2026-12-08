@@ -2,7 +2,7 @@
 <html lang="zh-TW" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js 'unsafe-hashes' 'sha256-KM27a+P/XdZ0TfecpFKtG9JDqpV0zhcJf90NuH/pqFU=' 'sha256-cwc3EDwXWVow4YT816UL97jMK2JvTRFPQ9etJIfk70k=' 'sha256-QFlspzU8Xzj/SUftKmmt0MIg/aXUaXagP3Rfl4cSI7k=' 'sha256-yDsfNjd3S8x3sfHtqHDcCCYzsyxrzUv5E16mJDeTerA=' 'sha256-0lWprJIjxcyjM2nNrnzOblPBFP8PZMGVrsPGhyflQ5M=' 'sha256-ZgZN9p1fCd+TFNbjp5/ZxSvAjVMWtgJRN7pXQNhHbiA=' 'sha256-bCNrTYd4OJpzgB6ECiFOyXAclV1CXReGZn+ykIXc/cU=' 'sha256-wf7wd9K5RLvHYdPnBJtX4gDWiWYOYR0mM9HpG0RPO6s=' 'sha256-yoOLdMU7QIAX1PE8eyn9cI9lB/un8+EjwjeeqQBBMT4=' 'sha256-SyAMbQdtMv+YmQdG1jBLQN6x8v9dvOj7o7/oPjBCbsA=' 'sha256-JtgGtPcPph3P1fw6Zqg/IQ/Rsw4YyMmTgSG1ObNeoWY=' 'sha256-Tbo+H9UkkLpJwBEborYxPqcuxc8+Zc1iopHMrRLuVfc=' 'sha256-Lwy63mNBmCCcrYJkt1Jkc9AuxjOfJXxmw7yyqAUCViE=' 'sha256-z5Hd++2TOiIwAJGdZTcf+LjNLFTUpbJhY2zcxaYDPps='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com/lucide@1.55.0/dist/umd/lucide.min.js https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js 'unsafe-hashes' 'sha256-z8GMbQtDxbFrJxm58A14y07h6rQOzKR/SJz1YyqJHI8=' 'sha256-cwc3EDwXWVow4YT816UL97jMK2JvTRFPQ9etJIfk70k=' 'sha256-QFlspzU8Xzj/SUftKmmt0MIg/aXUaXagP3Rfl4cSI7k=' 'sha256-yDsfNjd3S8x3sfHtqHDcCCYzsyxrzUv5E16mJDeTerA=' 'sha256-0lWprJIjxcyjM2nNrnzOblPBFP8PZMGVrsPGhyflQ5M=' 'sha256-ZgZN9p1fCd+TFNbjp5/ZxSvAjVMWtgJRN7pXQNhHbiA=' 'sha256-bCNrTYd4OJpzgB6ECiFOyXAclV1CXReGZn+ykIXc/cU=' 'sha256-wf7wd9K5RLvHYdPnBJtX4gDWiWYOYR0mM9HpG0RPO6s=' 'sha256-yoOLdMU7QIAX1PE8eyn9cI9lB/un8+EjwjeeqQBBMT4=' 'sha256-SyAMbQdtMv+YmQdG1jBLQN6x8v9dvOj7o7/oPjBCbsA=' 'sha256-JtgGtPcPph3P1fw6Zqg/IQ/Rsw4YyMmTgSG1ObNeoWY=' 'sha256-Tbo+H9UkkLpJwBEborYxPqcuxc8+Zc1iopHMrRLuVfc=' 'sha256-Lwy63mNBmCCcrYJkt1Jkc9AuxjOfJXxmw7yyqAUCViE=' 'sha256-z5Hd++2TOiIwAJGdZTcf+LjNLFTUpbJhY2zcxaYDPps='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AURA REC // 原生桌面專業錄影工作站 (macOS & Windows)</title>
   <meta name="description" content="AURA REC 專業桌面錄影工作站。Apple Silicon & NVIDIA 硬體加速、系統聲音內錄、動態視窗追蹤、快捷鍵與無損剪輯。支援 macOS 與 Windows 10/11。">
@@ -1151,15 +1151,20 @@
       }));
       function render() {
         try {
-        let out = '';
+        // Build DOM nodes (no innerHTML) so kicker text is never parsed as HTML.
+        const frag = document.createDocumentFragment();
         let done = 0;
         for (const q of queue) {
-          if (frame >= q.end) { out += q.ch; done++; }
+          if (frame >= q.end) { frag.append(q.ch); done++; }
           else if (frame >= q.start) {
-            out += `<span style="color:#00F0FF;opacity:0.7">${glyphs[(Math.random()*glyphs.length)|0]}</span>`;
-          } else { out += ' '; }
+            const s = document.createElement('span');
+            s.style.color = '#00F0FF';
+            s.style.opacity = '0.7';
+            s.textContent = glyphs[(Math.random()*glyphs.length)|0];
+            frag.append(s);
+          } else { frag.append(' '); }
         }
-        el.innerHTML = out;
+        el.replaceChildren(frag);
         frame++;
         if (done < queue.length) requestAnimationFrame(render);
         else el.textContent = finalText;
